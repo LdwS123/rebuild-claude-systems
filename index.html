@@ -1,28 +1,137 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>REBUILD: 10 Claude systems you can build this weekend</title>
+<meta name="description" content="10 personal Claude systems you can build this weekend: morning brief, second brain, voice assistant, memory, inbox, meeting notes and more. Each one with the exact prompt to give Claude and its source.">
 <style>
 body{font-family:-apple-system,system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1D1D1F;background:#FAF6EC;line-height:1.5}
 h1{font-size:28px;margin-bottom:4px}
+h3{font-size:20px;margin:36px 0 8px}
 .sub{color:#6b6b6b;margin-top:0}
 .card{background:#fff;border-left:4px solid #C79F4E;padding:16px 18px;margin:14px 0;border-radius:6px}
 .card h2{font-size:18px;margin:0 0 6px}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#6b6b6b;margin:12px 0 4px}
 code{background:#f1ece0;padding:2px 6px;border-radius:4px;font-size:14px}
-.cmd{margin:6px 0 0;color:#444;font-size:14px}
+pre{background:#f1ece0;padding:12px 14px;border-radius:6px;font-size:13px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;margin:0;font-family:ui-monospace,Menlo,monospace}
+a{color:#1D1D1F;text-decoration-color:#C79F4E;text-underline-offset:3px}
+.src{margin:10px 0 0;font-size:14px}
+.copy{float:right;font:12px -apple-system,system-ui,sans-serif;background:#1D1D1F;color:#FAF6EC;border:0;border-radius:4px;padding:4px 10px;cursor:pointer}
+ul.vids{padding-left:18px}
+ul.vids li{margin:6px 0}
 </style></head><body>
 <h1>REBUILD</h1>
-<p class="sub">10 Claude systems you can build this weekend. Comment REBUILD on the reel to get this page.</p>
+<p class="sub">10 Claude systems you can build this weekend to get more done. Each one comes with the exact prompt to paste into Claude Code, and the source it is built on. Comment REBUILD on the reel to get this page.</p>
+<p>Before you start: install <a href="https://code.claude.com/docs/en/overview">Claude Code</a>, open a terminal in an empty folder, type <code>claude</code>, then paste the prompt.</p>
 
-<div class="card"><h2>1. CLAUDE.md (project memory)</h2>A plain file Claude reads at the start of every session: your stack, rules and commands.<p class="cmd">Built-in: <code>/init</code> writes one for you.</p></div>
-<div class="card"><h2>2. Slash commands</h2>Your own reusable prompts saved as markdown files in <code>.claude/commands/</code>.<p class="cmd">Built-in: <code>/help</code>, <code>/clear</code>, <code>/compact</code>.</p></div>
-<div class="card"><h2>3. Subagents</h2>Specialist agents with their own context and tools, called for a focused task.<p class="cmd">Built-in: <code>/agents</code>.</p></div>
-<div class="card"><h2>4. Hooks</h2>Shell commands that run automatically on events (before a tool call, after an edit, at the end of a turn).<p class="cmd">Built-in: <code>/hooks</code>.</p></div>
-<div class="card"><h2>5. MCP servers</h2>Connect Claude to outside tools and data: files, databases, browsers, APIs.<p class="cmd">Built-in: <code>/mcp</code>.</p></div>
-<div class="card"><h2>6. Skills</h2>Folders with instructions and scripts that Claude loads only when the task needs them.</div>
-<div class="card"><h2>7. Plugins</h2>Bundles of commands, agents, hooks and MCP servers installed in one step.<p class="cmd">Built-in: <code>/plugin</code>.</p></div>
-<div class="card"><h2>8. Permissions and settings</h2>Decide what Claude can run without asking, per project or per user.<p class="cmd">Built-in: <code>/permissions</code>, <code>/config</code>.</p></div>
-<div class="card"><h2>9. Plan mode</h2>Claude writes a plan and waits for your approval before touching any file.<p class="cmd">Built-in: <code>/plan</code> or Shift+Tab twice.</p></div>
-<div class="card"><h2>10. Checkpoints and review</h2>Roll back to an earlier state of the session, and review the diff before you commit.<p class="cmd">Built-in: <code>/rewind</code>, <code>/review</code>.</p></div>
+<div class="card"><h2>1. Morning brief</h2>Every morning before you wake up, Claude reads your inbox and calendar and sends you a one-page brief: today's meetings, the emails that need you, and three priorities.
+<p class="label">Build it</p><pre>Connect the Gmail and Google Calendar connectors first (claude.ai > Settings > Connectors). Then run /schedule and create a daily task at 7:00 with this prompt:
 
-<p class="sub">Created by Koka (@kokabuildsf). Commands may change with versions: check <code>/help</code> in your install.</p>
+You are my chief of staff. Every morning:
+1. Read my Google Calendar for today and tomorrow. List each meeting with time, who, and one line on how to prepare.
+2. Read Gmail from the last 24 hours. Ignore newsletters, promos and notifications. List only the emails that need a reply or a decision from me, with sender, subject and what they want, in one line each.
+3. For the 3 most important emails, write a draft reply in Gmail (save as draft, never send).
+4. Give me my top 3 priorities for the day, based on deadlines and meetings.
+5. Send all of this to me as one email titled "Brief - [date]", under 250 words, plain text, no fluff.</pre>
+<p class="src">Source: <a href="https://claude.com/resources/use-cases/build-a-daily-briefing-across-your-tools">Claude: build a daily briefing across your tools</a> · <a href="https://code.claude.com/docs/en/routines">Claude Code scheduled tasks</a></p></div>
+
+<div class="card"><h2>2. Second brain</h2>An Obsidian vault that Claude reads, links and files for you. Drop in notes, articles and transcripts, then ask questions about everything you know in plain English.
+<p class="label">Build it</p><pre>claude plugin marketplace add AgriciDaniel/claude-obsidian
+claude plugin install claude-obsidian@agricidaniel-claude-obsidian
+
+Then inside Claude Code:
+/claude-obsidian:wiki
+
+Set up my second brain in ~/brain. Create folders for inbox, people, projects, ideas and sources. Every time I drop a file in inbox, summarize it, link it to the people and projects it mentions, and move it to the right folder. Keep an index note that lists every project with its status. When I ask a question, answer only from the vault and cite the notes you used.</pre>
+<p class="src">Source: <a href="https://github.com/AgriciDaniel/claude-obsidian">AgriciDaniel/claude-obsidian</a> · <a href="https://obsidian.md">Obsidian</a></p></div>
+
+<div class="card"><h2>3. Mac butler</h2>Claude gets your Reminders, Calendar, Contacts and Messages on your Mac, so "remind me to call mom at 6" or "who texted me today?" just works.
+<p class="label">Build it</p><pre>brew install --cask mattt/tap/iMCP
+Open iMCP, turn on Calendar, Contacts, Messages and Reminders, copy the Claude Code command it gives you, and run it. It looks like:
+claude mcp add --scope user -e IMCP_CLIENT_CREDENTIAL=... iMCP -- /Applications/iMCP.app/Contents/MacOS/imcp-server
+
+Then paste:
+Create a slash command /butler in ~/.claude/commands/butler.md. When I call it with a request in plain language, use the iMCP tools to: create or list reminders with a due date, add or move calendar events, find a contact's number, and summarize my unread messages. Always repeat back what you are about to create, with the exact date and time, before you create it. Never send a message without my explicit "send".</pre>
+<p class="src">Source: <a href="https://github.com/mattt/iMCP">mattt/iMCP</a> · <a href="https://code.claude.com/docs/en/mcp">Claude Code MCP docs</a></p></div>
+
+<div class="card"><h2>4. Voice assistant on your Mac</h2>Your own Jarvis: you talk, it transcribes locally, Claude acts with real tools (files, web, your Mac), and it answers out loud.
+<p class="label">Build it</p><pre>Build me a voice assistant for macOS in Python, in ~/voice-assistant.
+- Push-to-talk: hold the right Option key to record from the microphone, release to stop.
+- Transcribe locally with whisper.cpp (base.en model, Metal enabled). Install and build it yourself.
+- Send the text to the Claude Agent SDK (claude-agent-sdk for Python) with these tools allowed: Bash, Read, Write, WebSearch, WebFetch. Keep the conversation history across turns.
+- System prompt: "You are my personal assistant on my Mac. Answer in two short spoken sentences. Ask before deleting anything or sending anything."
+- Speak the answer with the macOS "say" command.
+- Log every exchange to ~/voice-assistant/log.jsonl.
+Write a README with the setup steps, then run it and test it with "what's on my desktop?".</pre>
+<p class="src">Source: <a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> · <a href="https://github.com/ggml-org/whisper.cpp">ggml-org/whisper.cpp</a></p></div>
+
+<div class="card"><h2>5. Memory that learns you</h2>A file Claude reads in every session, and keeps up to date by itself: who you are, your projects, your people, how you like things done. You stop repeating yourself.
+<p class="label">Build it</p><pre>Set up a personal memory for me.
+1. Create ~/.claude/CLAUDE.md (loaded in every session) with these sections: About me, Current projects, People, Preferences, Rules. Interview me with 10 short questions to fill it, one at a time.
+2. Create a slash command /remember in ~/.claude/commands/remember.md: it adds the fact I give to the right section, as one short dated line, and replaces the old line if the fact changed.
+3. Create a slash command /forget that removes every line matching what I say.
+4. Add a rule to CLAUDE.md: "When I tell you something durable about me, propose to /remember it."
+Keep the file under 150 lines: merge duplicates and move old facts to a "Was true until" section.</pre>
+<p class="src">Source: <a href="https://code.claude.com/docs/en/memory">Claude Code memory docs</a> · <a href="https://academy.claude.com/courses/claude-code-in-action">Claude Code in Action (free course)</a></p></div>
+
+<div class="card"><h2>6. Inbox in your voice</h2>A skill that learns how you write from your sent emails, then drafts replies that sound like you. You only review and hit send.
+<p class="label">Build it</p><pre>With the Gmail connector on, paste:
+
+Read my last 50 sent emails in Gmail. Write a skill in ~/.claude/skills/my-voice/SKILL.md that describes how I write: greeting, sign-off, length, tone, words I use, words I never use, and 5 short real examples (remove names and numbers). Use the skill-creator format.
+Then create /inbox in ~/.claude/commands/inbox.md: read my unread emails from the last 24 hours, skip newsletters and notifications, and for each email that needs an answer, save a Gmail draft written with the my-voice skill. Never send. At the end, list the drafts you created in one line each.</pre>
+<p class="src">Source: <a href="https://github.com/anthropics/skills/tree/main/skills/skill-creator">anthropics/skills: skill-creator</a> · <a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors">Claude Google Workspace connectors</a></p></div>
+
+<div class="card"><h2>7. Meeting notes machine</h2>Drop a call recording in a folder and get a clean summary: decisions, action items with owners and dates, open questions. Transcribed on your Mac, nothing uploaded.
+<p class="label">Build it</p><pre>Build a meeting notes pipeline in ~/meetings.
+- Install and build whisper.cpp with Metal, download the small model.
+- Write a script notes.sh: for each new audio or video file in ~/meetings/inbox, convert it to 16 kHz WAV with ffmpeg, transcribe it with whisper.cpp (auto language detection), and save the transcript as a .txt next to it.
+- Then run claude -p on the transcript with this prompt: "Summarize this meeting: one-line topic, decisions, action items as a table (who, what, by when), open questions. Max 200 words." Save it as [date]-[topic].md in ~/meetings/notes and move the original file to ~/meetings/done.
+- Watch the inbox folder with a launchd agent so it runs by itself.
+Test it on a short recording.</pre>
+<p class="src">Source: <a href="https://github.com/ggml-org/whisper.cpp">ggml-org/whisper.cpp</a> · <a href="https://code.claude.com/docs/en/headless">Claude Code headless mode (claude -p)</a></p></div>
+
+<div class="card"><h2>8. Money dashboard</h2>Export your bank statements, and Claude turns them into a spreadsheet dashboard: spending by category, subscriptions you forgot, and how much you can save each month.
+<p class="label">Build it</p><pre>Install Anthropic's official document skills (xlsx included) inside Claude Code:
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+
+Put your bank CSV exports in ~/money/raw, then paste:
+
+Read every CSV in ~/money/raw. Clean and merge them into one table: date, description, amount, category. Create the categories yourself (rent, food, transport, subscriptions, debt, income, other) and show me the 20 transactions you are least sure about so I can fix them.
+Build ~/money/dashboard.xlsx with the xlsx skill: one sheet with all transactions, one sheet with monthly totals per category with formulas (not hard-coded numbers), one sheet listing recurring payments with their yearly cost, and a summary sheet: income, spending, savings rate, and the 3 easiest cuts.
+Save the categorization rules in ~/money/rules.md so next month I just drop new CSVs and run it again.</pre>
+<p class="src">Source: <a href="https://github.com/anthropics/skills/tree/main/skills/xlsx">anthropics/skills: xlsx</a> · <a href="https://code.claude.com/docs/en/skills">Claude Code skills docs</a></p></div>
+
+<div class="card"><h2>9. Job hunt agent</h2>A small team of subagents: one finds open roles that fit your CV, one scores them, one writes a tailored message for each. You approve before anything goes out.
+<p class="label">Build it</p><pre>Put your CV as ~/jobs/cv.pdf, then paste:
+
+Set up a job hunt system in ~/jobs with three subagents in .claude/agents/:
+1. scout: searches the web for roles posted in the last 14 days that match my CV (role, seniority, remote or city I give you). Saves each one to jobs.csv: company, title, link, date, location, contact email if published.
+2. scorer: reads cv.pdf and each job, scores the fit from 0 to 10 with one line of why, and flags deal-breakers.
+3. writer: for every job scored 7 or more, writes a 90-word tailored message that cites one real thing about the company and one matching result from my CV. Saves it to drafts/[company].md.
+Create /hunt in .claude/commands/hunt.md that runs scout, then scorer, then writer, and shows me a table of the top 10. Never apply or send anything: I review the drafts myself.</pre>
+<p class="src">Source: <a href="https://code.claude.com/docs/en/sub-agents">Claude Code subagents docs</a> · <a href="https://academy.claude.com/courses/introduction-to-subagents">Introduction to Subagents (free course)</a></p></div>
+
+<div class="card"><h2>10. Clip machine</h2>Give it a long video (podcast, talk, live) and it finds the best moments and cuts them into vertical clips with animated captions, ready to post.
+<p class="label">Build it</p><pre>git clone https://github.com/AgriciDaniel/claude-shorts.git
+cd claude-shorts && bash install.sh
+
+Then in Claude Code, from the folder with your video:
+Use the claude-shorts skill on ./my-video.mp4. Find the 5 strongest 30 to 60 second moments: a clear hook in the first 3 seconds, one idea, a clean ending. Cut them to 9:16 with animated captions, keep the speaker centered, and name each file with its hook. Give me a table: file, start time, hook, why it should perform.</pre>
+<p class="src">Source: <a href="https://github.com/AgriciDaniel/claude-shorts">AgriciDaniel/claude-shorts</a></p></div>
+
+<h3>Watch before you build</h3>
+<ul class="vids">
+<li><a href="https://www.youtube.com/watch?v=3TwbE7gv6qo">Learn 99% Of Claude Code in One Video</a> (Tech With Tim, 48 min)</li>
+<li><a href="https://www.youtube.com/watch?v=TqC1qOfiVcQ">Claude Agent SDK, Full Workshop</a> (Thariq Shihipar, Anthropic, 1h52)</li>
+<li><a href="https://www.youtube.com/watch?v=D7_ipDqhtwk">How We Build Effective Agents</a> (Barry Zhang, Anthropic, 15 min)</li>
+<li><a href="https://www.youtube.com/watch?v=qyPCVqFUyDo">We Cut 80% of Claude Code's Prompt</a> (Boris Cherny, creator of Claude Code, Y Combinator)</li>
+<li><a href="https://www.youtube.com/watch?v=96jN2OCOfLs">From Vibe Coding to Agentic Engineering</a> (Andrej Karpathy, Sequoia Capital, 30 min)</li>
+</ul>
+
+<h3>More from me</h3>
+<p>All my pages and projects are on GitHub: <a href="https://github.com/LdwS123">github.com/LdwS123</a></p>
+
+<p class="sub">Created by Koka (@kokabuildsf). Claude Code commands change with versions: check <code>/help</code> in your install. Read what a prompt does before you run it, and keep "never send without my approval" in anything that touches your email or messages.</p>
+<script>
+document.querySelectorAll('pre').forEach(function(p){var b=document.createElement('button');b.className='copy';b.textContent='Copy';b.onclick=function(){navigator.clipboard.writeText(p.innerText).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})};p.parentNode.insertBefore(b,p)});
+</script>
 </body></html>
