@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REBUILD: 10 Claude systems you can build this weekend</title>
+<style>
+body{font-family:-apple-system,system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1D1D1F;background:#FAF6EC;line-height:1.5}
+h1{font-size:28px;margin-bottom:4px}
+.sub{color:#6b6b6b;margin-top:0}
+.card{background:#fff;border-left:4px solid #C79F4E;padding:16px 18px;margin:14px 0;border-radius:6px}
+.card h2{font-size:18px;margin:0 0 6px}
+code{background:#f1ece0;padding:2px 6px;border-radius:4px;font-size:14px}
+.cmd{margin:6px 0 0;color:#444;font-size:14px}
+</style></head><body>
+<h1>REBUILD</h1>
+<p class="sub">10 Claude systems you can build this weekend. Comment REBUILD on the reel to get this page.</p>
+
+<div class="card"><h2>1. CLAUDE.md (project memory)</h2>A plain file Claude reads at the start of every session: your stack, rules and commands.<p class="cmd">Built-in: <code>/init</code> writes one for you.</p></div>
+<div class="card"><h2>2. Slash commands</h2>Your own reusable prompts saved as markdown files in <code>.claude/commands/</code>.<p class="cmd">Built-in: <code>/help</code>, <code>/clear</code>, <code>/compact</code>.</p></div>
+<div class="card"><h2>3. Subagents</h2>Specialist agents with their own context and tools, called for a focused task.<p class="cmd">Built-in: <code>/agents</code>.</p></div>
+<div class="card"><h2>4. Hooks</h2>Shell commands that run automatically on events (before a tool call, after an edit, at the end of a turn).<p class="cmd">Built-in: <code>/hooks</code>.</p></div>
+<div class="card"><h2>5. MCP servers</h2>Connect Claude to outside tools and data: files, databases, browsers, APIs.<p class="cmd">Built-in: <code>/mcp</code>.</p></div>
+<div class="card"><h2>6. Skills</h2>Folders with instructions and scripts that Claude loads only when the task needs them.</div>
+<div class="card"><h2>7. Plugins</h2>Bundles of commands, agents, hooks and MCP servers installed in one step.<p class="cmd">Built-in: <code>/plugin</code>.</p></div>
+<div class="card"><h2>8. Permissions and settings</h2>Decide what Claude can run without asking, per project or per user.<p class="cmd">Built-in: <code>/permissions</code>, <code>/config</code>.</p></div>
+<div class="card"><h2>9. Plan mode</h2>Claude writes a plan and waits for your approval before touching any file.<p class="cmd">Built-in: <code>/plan</code> or Shift+Tab twice.</p></div>
+<div class="card"><h2>10. Checkpoints and review</h2>Roll back to an earlier state of the session, and review the diff before you commit.<p class="cmd">Built-in: <code>/rewind</code>, <code>/review</code>.</p></div>
+
+<p class="sub">Created by Koka (@kokabuildsf). Commands may change with versions: check <code>/help</code> in your install.</p>
+</body></html>
